@@ -1,0 +1,246 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+(function(){
+  try {
+    var stored = localStorage.getItem('theme');
+    if (!stored) {
+      var m = document.cookie.match(/(?:^|; )theme=(light|dark)/);
+      if (m) stored = m[1];
+    }
+    var theme = stored || 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch(e) {}
+  try {
+    if (sessionStorage.getItem('bootSeen')) {
+      document.documentElement.setAttribute('data-boot', 'seen');
+    }
+  } catch(e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/icons/favicon-16x16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="assets/icons/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="assets/icons/site.webmanifest">
+<meta name="theme-color" content="#121212">
+
+<title>Yu-Gi-Oh Rules Assistant | Eric Rangel</title>
+<meta name="description" content="Case study: a RAG pipeline that answers Yu-Gi-Oh rules questions with cited sources, measured against hand-labeled and blind held-out question sets.">
+<link rel="canonical" href="https://ericrangel776.github.io/project-yugioh-rag.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eric Rangel">
+<meta property="og:title" content="Yu-Gi-Oh Rules Assistant | Eric Rangel">
+<meta property="og:description" content="Case study: a RAG pipeline that answers Yu-Gi-Oh rules questions with cited sources, measured against hand-labeled and blind held-out question sets.">
+<meta property="og:url" content="https://ericrangel776.github.io/project-yugioh-rag.html">
+<meta property="og:image" content="https://ericrangel776.github.io/assets/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Yu-Gi-Oh Rules Assistant | Eric Rangel">
+<meta name="twitter:description" content="Case study: a RAG pipeline that answers Yu-Gi-Oh rules questions with cited sources, measured against hand-labeled and blind held-out question sets.">
+<meta name="twitter:image" content="https://ericrangel776.github.io/assets/images/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/site.css">
+
+<style></style>
+<noscript><style>.reveal-item{ opacity:1 !important; transform:none !important; } .reveal-bar{ width:120px !important; } .theme-toggle{ display:none !important; } .boot-screen, .konami-toast{ display:none !important; }</style></noscript>
+</head>
+<body data-page="project-yugioh-rag">
+
+<div class="boot-screen" id="bootScreen" aria-hidden="true">
+  <div class="crt-beam"></div>
+</div>
+
+<div class="theme-fx" id="themeFx" aria-hidden="true"></div>
+
+<div class="konami-toast" id="konamiToast" aria-hidden="true">
+  <span class="led" aria-hidden="true"></span>
+  <span>+ KONAMI CODE ACCEPTED +</span>
+</div>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="bg-fx" aria-hidden="true">
+  <div class="grid"></div>
+  <div class="brushed"></div>
+  <div class="wash"></div>
+</div>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="brand" href="index.html#top" aria-label="Eric Rangel, home">
+      <span class="brand-mark" aria-hidden="true">ER</span>
+      <span class="brand-text"><span class="brand-name">ERIC&nbsp;RANGEL</span><span class="brand-sub" aria-hidden="true">AI Implementation</span></span>
+    </a>
+    <div class="nav-right">
+      <button id="themeToggle" class="theme-toggle" type="button" data-state="light" aria-pressed="true" aria-label="Switch to dark theme">
+        <span class="tt-track" aria-hidden="true">
+          <span class="tt-knob">
+            <svg class="tt-icon tt-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" fill="currentColor"/>
+              <g stroke="currentColor" stroke-width="2.5" stroke-linecap="square">
+                <line x1="12" y1="1" x2="12" y2="4"/>
+                <line x1="12" y1="20" x2="12" y2="23"/>
+                <line x1="1" y1="12" x2="4" y2="12"/>
+                <line x1="20" y1="12" x2="23" y2="12"/>
+                <line x1="4.2" y1="4.2" x2="6.3" y2="6.3"/>
+                <line x1="17.7" y1="17.7" x2="19.8" y2="19.8"/>
+                <line x1="4.2" y1="19.8" x2="6.3" y2="17.7"/>
+                <line x1="17.7" y1="6.3" x2="19.8" y2="4.2"/>
+              </g>
+            </svg>
+            <svg class="tt-icon tt-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 1 0 10.5 10.5z" fill="currentColor"/>
+            </svg>
+          </span>
+        </span>
+        <span class="tt-label">LIGHT</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList" aria-label="Toggle navigation menu">
+        <span></span>
+      </button>
+      <nav aria-label="Primary">
+        <ul class="nav-list" id="navList">
+          <li><a href="index.html#top" data-nav="top">Home</a></li>
+          <li><a href="index.html#about" data-nav="about">About</a></li>
+          <li><a href="index.html#projects" data-nav="projects">Work</a></li>
+          <li><a href="index.html#experience" data-nav="experience">Experience</a></li>
+          <li><a href="index.html#skills" data-nav="skills">Skills</a></li>
+          <li><a href="blog.html" data-nav="blog">Blog</a></li>
+          <li><a href="resume.html" data-nav="resume">Résumé</a></li>
+          <li><a href="index.html#contact" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <span class="fav-star" aria-hidden="true">★</span>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>OPEN TO OPPORTUNITIES</span><span>AI IMPLEMENTATION &amp; ENGINEERING</span><span>CLAUDE SKILLS &amp; AGENTS</span><span>MCP CONNECTORS</span><span>HUMAN-IN-THE-LOOP WORKFLOWS</span><span>PYTHON // JAVASCRIPT // C#</span><span>B.S. COMPUTER SCIENCE // GRAD MAY 2027</span><span>DEEPLEARNING.AI: LLMOPS, RAG, LANGCHAIN</span>
+      <span>OPEN TO OPPORTUNITIES</span><span>AI IMPLEMENTATION &amp; ENGINEERING</span><span>CLAUDE SKILLS &amp; AGENTS</span><span>MCP CONNECTORS</span><span>HUMAN-IN-THE-LOOP WORKFLOWS</span><span>PYTHON // JAVASCRIPT // C#</span><span>B.S. COMPUTER SCIENCE // GRAD MAY 2027</span><span>DEEPLEARNING.AI: LLMOPS, RAG, LANGCHAIN</span>
+    </div>
+  </div>
+</header>
+
+<div id="siteRoot">
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <a class="back-link" href="index.html#projects">← Back to Work</a>
+      <div class="section-tag"><span class="path-root">~/</span>projects/yugioh-rag</div>
+      <h1>Yu-Gi-Oh Rules Assistant</h1>
+      <p class="lead">Ask a rules question, get a short answer that cites the rulebook, card text and card rulings it came from. If nothing relevant is found, it says so instead of guessing.</p>
+      <div class="case-meta">
+        <span class="badge">Python</span>
+        <span class="badge">RAG</span>
+        <span class="badge">Chroma</span>
+        <span class="badge">BM25 + Embeddings</span>
+        <span class="badge">Streamlit</span>
+        <span class="badge">pytest / mypy</span>
+      </div>
+      <div class="project-links">
+        <a href="https://yugioh-rules-assistant.streamlit.app/" target="_blank" rel="noopener noreferrer">Try It Live →</a>
+        <a href="https://github.com/ericrangel776/yugioh-rag" target="_blank" rel="noopener noreferrer">View Code →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="frame case-frame reveal-item is-visible">
+        <div class="panel-bar v-mint"><span>CASE_STUDY.TXT</span><span class="led" aria-hidden="true"></span></div>
+        <div class="frame-body">
+
+          <figure class="case-shot">
+            <img src="assets/images/projects/yugioh-rag.webp" width="640" height="500" loading="lazy" alt="The web demo answering &quot;Can Monster Tokens be used as Xyz Material?&quot; with a red RULING NO badge, above the start of an answer that cites rulebook source 1 and ruling source 5.">
+            <figcaption>The web demo answering a rules question, with a verdict badge and numbered citations.</figcaption>
+          </figure>
+
+          <h2>Overview</h2>
+          <p>Yu-Gi-Oh's rules are spread across a long official rulebook, the text of more than 14,000 cards, and thousands of community-documented rulings. This project is a retrieval-augmented generation (RAG) pipeline over all three. Hybrid search finds the relevant passages, and an LLM answers from those passages only, citing each one as <code>[n]</code>. It runs as a CLI and as a public Streamlit demo.</p>
+
+          <div class="stat-row">
+            <div class="stat-box"><div class="num">25K</div><div class="lbl">Indexed Chunks</div></div>
+            <div class="stat-box"><div class="num">1.00</div><div class="lbl">Hit Rate, Main Eval Set</div></div>
+            <div class="stat-box"><div class="num">24/24</div><div class="lbl">Red-Team Cases Passed</div></div>
+          </div>
+
+          <h2>The Problem</h2>
+          <p>A general chatbot will confidently invent card rulings. The goal was an assistant that is only as confident as its sources: every claim points at a rulebook page, a card's text or a ruling page, and an off-topic question never reaches the LLM at all.</p>
+          <p>The three sources also behave very differently. Card names and game terms like "Damage Step" need exact matches, while beginner questions ("do I have to mix the pile up?") share almost no words with the rulebook text that answers them.</p>
+
+          <h2>Architecture &amp; Approach</h2>
+          <ul>
+            <li><strong>Three sources, searched separately.</strong> Rulebook, card text and rulings are ranked on their own and merged in a fixed order, so a flood of similar card texts can't crowd out the one rulebook section that answers the question.</li>
+            <li><strong>Hybrid retrieval.</strong> BM25 handles exact names and terms, local <code>bge-small</code> embeddings handle paraphrases, and the two rankings are combined with Reciprocal Rank Fusion. Embeddings run on CPU, so only the answer step calls an API.</li>
+            <li><strong>Card-name matching.</strong> If a question names a card exactly (or by one of 58 common nicknames like "Ash" or "Imperm"), that card's own text and rulings take the card slots.</li>
+            <li><strong>A distance cutoff.</strong> Hits farther than cosine distance 0.30 from the question are dropped. If nothing survives, the answer is a fixed "not covered" reply and the LLM is never called.</li>
+            <li><strong>Checked citations.</strong> Citations are parsed out of the answer and checked against the numbered source list.</li>
+            <li><strong>Swappable LLM.</strong> All calls go through an <code>LLMProvider</code> interface, and a test enforces that only one module imports the vendor SDK.</li>
+          </ul>
+          <div class="code-block">Question
+  → per source: vector + BM25, fused with RRF
+  → exact card names replace other card hits
+  → drop hits past cosine distance 0.30
+  → numbered sources + prompt → LLM
+  → answer with [n] citations (validated)</div>
+
+          <h2>Evaluation</h2>
+          <p>Every retrieval change starts as a written spec with a pass/fail gate set before any results are seen. The main set has 59 hand-labeled questions; a harder set of 34 covers two-card rulings, timing edge cases, nicknames and beginner wording. On the main set, a labeled source is retrieved for every question, every answer cites a labeled source, no answer cites a number outside its source list, and every yes/no verdict matches its label.</p>
+          <p>To catch overfitting, sealed "lockbox" question sets were run exactly once after tuning stopped. One of them did flag overfitting: tuning on the hard set had pushed beginner-wording hits up without generalizing. The next round fixed the actual cause (the right rulebook section ranked first but sat just past the cutoff), and its blind lockbox matched the dev set at a 0.95 hit rate.</p>
+          <p>Ideas that didn't pass their gates were written up and left out, including a cross-encoder reranker that improved ranking but cost about 4.3 seconds per question against a 1-second budget.</p>
+
+          <h2>Shipping the Demo</h2>
+          <p>The public demo adds a prompt guard: it answers only Yu-Gi-Oh questions, treats sources and questions as reference text rather than instructions, and escapes model output before formatting so no link, image or script can render. A frozen set of 24 off-topic, jailbreak, prompt-leak and injection attacks plus benign controls passes in full, and per-visitor and daily limits keep API costs bounded.</p>
+
+          <h2>What I'd Do Differently</h2>
+          <ul>
+            <li>Probe the real index before writing a spec. Two specs failed because the change could never reach its target, which a quick read-only check would have shown.</li>
+            <li>Turn every blind-set miss into a dev-set question right away. The 0.30 cutoff fix waited two rounds because the dev set didn't contain the case.</li>
+            <li>Handle questions that name two cards better. Both cards' own chunks fill the card slots, so the one ruling that connects them can get squeezed out.</li>
+          </ul>
+
+        </div>
+      </div>
+
+      <div class="case-nav">
+        <a class="btn btn-ghost" href="project-study-pet.html">← Prev: Study Pet</a>
+        <a class="btn btn-ghost" href="project-card-arpg.html">Next: The World That Once Stood →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-bar">
+      <div class="foot-mark" id="lastUpdated" hidden>last updated <time></time></div>
+      <p>&copy; <span id="year"></span> Eric Rangel. Built with HTML, CSS &amp; vanilla JavaScript.</p>
+      <div class="foot-links">
+        <a href="index.html#top">Home</a><span class="sep">/</span>
+        <a href="blog.html">Blog</a><span class="sep">/</span>
+        <a href="resume.html">Résumé</a><span class="sep">/</span>
+        <button class="perf-toggle" id="perfToggle" type="button" aria-pressed="false">Visual effects: <b>Full</b></button>
+      </div>
+    </div>
+  </div>
+</footer>
+</div><!-- /#siteRoot -->
+
+<script src="assets/js/site.js"></script>
+
+</body>
+</html>

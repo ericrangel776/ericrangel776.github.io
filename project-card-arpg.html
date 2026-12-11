@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<script>
+(function(){
+  try {
+    var stored = localStorage.getItem('theme');
+    if (!stored) {
+      var m = document.cookie.match(/(?:^|; )theme=(light|dark)/);
+      if (m) stored = m[1];
+    }
+    var theme = stored || 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch(e) {}
+  try {
+    if (sessionStorage.getItem('bootSeen')) {
+      document.documentElement.setAttribute('data-boot', 'seen');
+    }
+  } catch(e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/icons/favicon-16x16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="assets/icons/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="assets/icons/site.webmanifest">
+<meta name="theme-color" content="#121212">
+
+<title>The World That Once Stood | Eric Rangel</title>
+<meta name="description" content="Case study: a real-time action roguelike in Unity 6 where every attack is a card, built solo with about 2,400 automated tests.">
+<link rel="canonical" href="https://ericrangel776.github.io/project-card-arpg.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eric Rangel">
+<meta property="og:title" content="The World That Once Stood | Eric Rangel">
+<meta property="og:description" content="Case study: a real-time action roguelike in Unity 6 where every attack is a card, built solo with about 2,400 automated tests.">
+<meta property="og:url" content="https://ericrangel776.github.io/project-card-arpg.html">
+<meta property="og:image" content="https://ericrangel776.github.io/assets/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="The World That Once Stood | Eric Rangel">
+<meta name="twitter:description" content="Case study: a real-time action roguelike in Unity 6 where every attack is a card, built solo with about 2,400 automated tests.">
+<meta name="twitter:image" content="https://ericrangel776.github.io/assets/images/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/site.css">
+
+<style></style>
+<noscript><style>.reveal-item{ opacity:1 !important; transform:none !important; } .reveal-bar{ width:120px !important; } .theme-toggle{ display:none !important; } .boot-screen, .konami-toast{ display:none !important; }</style></noscript>
+</head>
+<body data-page="project-card-arpg">
+
+<div class="boot-screen" id="bootScreen" aria-hidden="true">
+  <div class="crt-beam"></div>
+</div>
+
+<div class="theme-fx" id="themeFx" aria-hidden="true"></div>
+
+<div class="konami-toast" id="konamiToast" aria-hidden="true">
+  <span class="led" aria-hidden="true"></span>
+  <span>+ KONAMI CODE ACCEPTED +</span>
+</div>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="bg-fx" aria-hidden="true">
+  <div class="grid"></div>
+  <div class="brushed"></div>
+  <div class="wash"></div>
+</div>
+
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="brand" href="index.html#top" aria-label="Eric Rangel, home">
+      <span class="brand-mark" aria-hidden="true">ER</span>
+      <span class="brand-text"><span class="brand-name">ERIC&nbsp;RANGEL</span><span class="brand-sub" aria-hidden="true">AI Implementation</span></span>
+    </a>
+    <div class="nav-right">
+      <button id="themeToggle" class="theme-toggle" type="button" data-state="light" aria-pressed="true" aria-label="Switch to dark theme">
+        <span class="tt-track" aria-hidden="true">
+          <span class="tt-knob">
+            <svg class="tt-icon tt-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" fill="currentColor"/>
+              <g stroke="currentColor" stroke-width="2.5" stroke-linecap="square">
+                <line x1="12" y1="1" x2="12" y2="4"/>
+                <line x1="12" y1="20" x2="12" y2="23"/>
+                <line x1="1" y1="12" x2="4" y2="12"/>
+                <line x1="20" y1="12" x2="23" y2="12"/>
+                <line x1="4.2" y1="4.2" x2="6.3" y2="6.3"/>
+                <line x1="17.7" y1="17.7" x2="19.8" y2="19.8"/>
+                <line x1="4.2" y1="19.8" x2="6.3" y2="17.7"/>
+                <line x1="17.7" y1="6.3" x2="19.8" y2="4.2"/>
+              </g>
+            </svg>
+            <svg class="tt-icon tt-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 1 0 10.5 10.5z" fill="currentColor"/>
+            </svg>
+          </span>
+        </span>
+        <span class="tt-label">LIGHT</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList" aria-label="Toggle navigation menu">
+        <span></span>
+      </button>
+      <nav aria-label="Primary">
+        <ul class="nav-list" id="navList">
+          <li><a href="index.html#top" data-nav="top">Home</a></li>
+          <li><a href="index.html#about" data-nav="about">About</a></li>
+          <li><a href="index.html#projects" data-nav="projects">Work</a></li>
+          <li><a href="index.html#experience" data-nav="experience">Experience</a></li>
+          <li><a href="index.html#skills" data-nav="skills">Skills</a></li>
+          <li><a href="blog.html" data-nav="blog">Blog</a></li>
+          <li><a href="resume.html" data-nav="resume">Résumé</a></li>
+          <li><a href="index.html#contact" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <span class="fav-star" aria-hidden="true">★</span>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>OPEN TO OPPORTUNITIES</span><span>AI IMPLEMENTATION &amp; ENGINEERING</span><span>CLAUDE SKILLS &amp; AGENTS</span><span>MCP CONNECTORS</span><span>HUMAN-IN-THE-LOOP WORKFLOWS</span><span>PYTHON // JAVASCRIPT // C#</span><span>B.S. COMPUTER SCIENCE // GRAD MAY 2027</span><span>DEEPLEARNING.AI: LLMOPS, RAG, LANGCHAIN</span>
+      <span>OPEN TO OPPORTUNITIES</span><span>AI IMPLEMENTATION &amp; ENGINEERING</span><span>CLAUDE SKILLS &amp; AGENTS</span><span>MCP CONNECTORS</span><span>HUMAN-IN-THE-LOOP WORKFLOWS</span><span>PYTHON // JAVASCRIPT // C#</span><span>B.S. COMPUTER SCIENCE // GRAD MAY 2027</span><span>DEEPLEARNING.AI: LLMOPS, RAG, LANGCHAIN</span>
+    </div>
+  </div>
+</header>
+
+<div id="siteRoot">
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <a class="back-link" href="index.html#projects">← Back to Work</a>
+      <div class="section-tag"><span class="path-root">~/</span>projects/card-arpg</div>
+      <h1>The World That Once Stood</h1>
+      <p class="lead">A real-time action roguelike where every attack is a card. Cards clash with enemy cards mid-air, and the higher value breaks the lower one.</p>
+      <div class="case-meta">
+        <span class="badge">C#</span>
+        <span class="badge">Unity 6</span>
+        <span class="badge">URP</span>
+        <span class="badge">Input System</span>
+        <span class="badge">NUnit / Unity Test Framework</span>
+      </div>
+      <div class="project-links">
+        <a href="https://ericrangel776.itch.io/the-world-that-once-stood" target="_blank" rel="noopener noreferrer">Play on itch.io →</a>
+        <a href="https://github.com/ericrangel776/unity-final" target="_blank" rel="noopener noreferrer">View Code →</a>
+      </div>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="frame case-frame reveal-item is-visible">
+        <div class="panel-bar v-amber"><span>CASE_STUDY.TXT</span><span class="led" aria-hidden="true"></span></div>
+        <div class="frame-body">
+
+          <figure class="case-shot">
+            <img src="assets/images/projects/card-arpg.webp" width="1280" height="720" loading="lazy" alt="A boss fight on a stone floor: the boss's visible deck of face-down cards runs across the top of the screen, and the player's hand of three cards (a 5 Fireball and two Strikes) plus a 0 parry card sits at the bottom.">
+            <figcaption>The boss fight. The boss's 15-card deck is visible up top; your three-card hand and parry card sit below.</figcaption>
+          </figure>
+
+          <h2>Overview</h2>
+          <p>You fight with a three-card hand. Playing a card fires it; when your card meets an enemy's, the higher value breaks the lower one. Stock three cards into a <em>Sleight</em> for a combo attack, reload under pressure with a timing minigame, and parry with a reserved <code>0</code> card played just after an enemy swings. A run is one roguelike floor: pick a door, clear the room, draft a card, repeat, then face a boss whose whole deck is on screen.</p>
+          <p>It started as a class final project and is scoped as a vertical slice: one floor, six rooms, four room families, six relics and one boss. I built it solo in Unity 6, and it's released on itch.io with a Windows download.</p>
+
+          <div class="stat-row">
+            <div class="stat-box"><div class="num">~2,400</div><div class="lbl">Automated Tests</div></div>
+            <div class="stat-box"><div class="num">5</div><div class="lbl">Milestones Shipped</div></div>
+            <div class="stat-box"><div class="num">15</div><div class="lbl">Cards in the Boss Deck</div></div>
+          </div>
+
+          <h2>The Problem</h2>
+          <p>Card games live or die on their rules, and real-time card games make the rules harder to get right: a card can be upgraded, burned or discarded while its projectile is still in the air, and Unity calls collision callbacks in no guaranteed order. Deck-builders can also soft-lock a player who drafted badly. I wanted the rules to be testable in milliseconds and the edge cases closed on purpose, not discovered in playtesting.</p>
+
+          <h2>Architecture &amp; Approach</h2>
+          <p>The code is split into assemblies whose dependencies only point one way: <strong>Core ← Gameplay ← UI</strong>. The asmdefs enforce it, so Gameplay can't even see UI types.</p>
+          <ul>
+            <li><strong>Pure rules in Core.</strong> Clash resolution, Sleights, Active Reload, room intensity, rewards and relics are plain C# with no <code>MonoBehaviour</code>, so about 1,500 EditMode tests run them without a scene.</li>
+            <li><strong>Snapshotted attacks.</strong> Every hitbox carries an immutable <code>AttackPayload</code> taken when it spawns, so a hit resolves with the values that were true when the card was played.</li>
+            <li><strong>Clashes resolve first.</strong> Hitboxes record body contacts in trigger callbacks but only deal damage in <code>FixedUpdate</code> after a short windup. That guarantees a card-vs-card clash can cancel an attack before it lands, and opens the window for a late parry.</li>
+            <li><strong>One owner for time.</strong> Hit-stop, a minigame and debug slow-mo all go through a single <code>Time.timeScale</code> owner, so two systems can't save and restore it out of order and leave the game frozen.</li>
+            <li><strong>No unwinnable states.</strong> Sleights can't burn your deck below three cards, a poke and an i-frame dash are always available, and emptying the boss's deck staggers it.</li>
+          </ul>
+          <p>Runtime card state is kept apart from the authored data, because a ScriptableObject edited in Play mode stays edited in the Editor:</p>
+          <div class="code-block">// CardData: read-only ScriptableObject, the authored card
+// RuntimeCardInstance: upgrades, Premium status, room buffs for this run
+int value = instance.GetEffectiveValue();   // always clamped to [1, 9]
+// "0" is a flag (isZeroBreaker), never a number, so no sum can produce it</div>
+
+          <h2>Process</h2>
+          <p>Every feature went spec → branch → pull request: a written spec in <code>docs/specs/</code> before any code, then its own branch with tests. Scenes, prefabs and card assets are generated by editor scripts, so content changes are reviewable code diffs. The UI is built in code too, on a 640×360 pixel grid, with screenshot tests standing in for a visual editor. An F1 debug menu can force any room, spawn enemy variants or slow time, and a smoke test runs every one of its commands. Scripted bots play the boss and full runs to measure pacing.</p>
+
+          <h2>Results</h2>
+          <p>All five milestones shipped in about a month: the core clash prototype, Sleights and reloads, the room loop and relics, the boss with telegraphs and hit-stop, and a release art pass with pixel fonts, card faces and combat effects. The game is playable on itch.io, with about 1,500 EditMode and 900 PlayMode tests behind it.</p>
+
+          <h2>What I'd Do Differently</h2>
+          <ul>
+            <li>Pin down the style target before the first art blockout. The player character took nine rounds: six of code-built geometry and procedural paint were rejected, and a licensed base model, reshaped and repainted, passed on the first try. After a hard rejection, change the method, not the numbers.</li>
+            <li>Smoke-test the real player build from day one. Some problems only exist outside the Editor, like runtime primitives rendering bright magenta in a URP build.</li>
+          </ul>
+
+        </div>
+      </div>
+
+      <div class="case-nav">
+        <a class="btn btn-ghost" href="project-yugioh-rag.html">← Prev: Yu-Gi-Oh Rules Assistant</a>
+        <a class="btn btn-ghost" href="project-snake-agent.html">Next: RL Snake Agent →</a>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-bar">
+      <div class="foot-mark" id="lastUpdated" hidden>last updated <time></time></div>
+      <p>&copy; <span id="year"></span> Eric Rangel. Built with HTML, CSS &amp; vanilla JavaScript.</p>
+      <div class="foot-links">
+        <a href="index.html#top">Home</a><span class="sep">/</span>
+        <a href="blog.html">Blog</a><span class="sep">/</span>
+        <a href="resume.html">Résumé</a><span class="sep">/</span>
+        <button class="perf-toggle" id="perfToggle" type="button" aria-pressed="false">Visual effects: <b>Full</b></button>
+      </div>
+    </div>
+  </div>
+</footer>
+</div><!-- /#siteRoot -->
+
+<script src="assets/js/site.js"></script>
+
+</body>
+</html>

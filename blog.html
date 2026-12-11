@@ -1,0 +1,208 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<!-- Set theme before first paint to avoid a flash of the wrong theme -->
+<script>
+(function(){
+  try {
+    var stored = localStorage.getItem('theme');
+    if (!stored) {
+      var m = document.cookie.match(/(?:^|; )theme=(light|dark)/);
+      if (m) stored = m[1];
+    }
+    var theme = stored || 'light';
+    document.documentElement.setAttribute('data-theme', theme);
+  } catch(e) {}
+  try {
+    if (sessionStorage.getItem('bootSeen')) {
+      document.documentElement.setAttribute('data-boot', 'seen');
+    }
+  } catch(e) {}
+})();
+</script>
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<link rel="icon" href="favicon.ico" sizes="any">
+<link rel="icon" href="assets/icons/favicon-16x16.png" sizes="16x16" type="image/png">
+<link rel="icon" href="assets/icons/favicon-32x32.png" sizes="32x32" type="image/png">
+<link rel="apple-touch-icon" href="assets/icons/apple-touch-icon.png">
+<link rel="manifest" href="assets/icons/site.webmanifest">
+<meta name="theme-color" content="#121212">
+
+<title>Blog | Eric Rangel</title>
+<meta name="description" content="Posts and dated notes on what Eric Rangel is building and learning: LLM agents, RAG systems, games, and automation experiments.">
+<link rel="canonical" href="https://ericrangel776.github.io/blog.html">
+
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Eric Rangel">
+<meta property="og:title" content="Blog | Eric Rangel">
+<meta property="og:description" content="Posts and dated notes on what Eric Rangel is building and learning: LLM agents, RAG systems, games, and automation experiments.">
+<meta property="og:url" content="https://ericrangel776.github.io/blog.html">
+<meta property="og:image" content="https://ericrangel776.github.io/assets/images/og-image.png">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:title" content="Blog | Eric Rangel">
+<meta name="twitter:description" content="Posts and dated notes on what Eric Rangel is building and learning: LLM agents, RAG systems, games, and automation experiments.">
+<meta name="twitter:image" content="https://ericrangel776.github.io/assets/images/og-image.png">
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Open+Sans:wght@300;400;600;700&display=swap" rel="stylesheet">
+
+<link rel="stylesheet" href="assets/css/site.css">
+
+<style></style>
+<noscript><style>.reveal-item{ opacity:1 !important; transform:none !important; } .reveal-bar{ width:120px !important; } .theme-toggle{ display:none !important; } .boot-screen, .konami-toast{ display:none !important; }</style></noscript>
+</head>
+<body data-page="blog">
+
+<div class="boot-screen" id="bootScreen" aria-hidden="true">
+  <div class="crt-beam"></div>
+</div>
+
+<div class="theme-fx" id="themeFx" aria-hidden="true"></div>
+
+<div class="konami-toast" id="konamiToast" aria-hidden="true">
+  <span class="led" aria-hidden="true"></span>
+  <span>+ KONAMI CODE ACCEPTED +</span>
+</div>
+
+<a class="skip-link" href="#main">Skip to main content</a>
+
+<div class="bg-fx" aria-hidden="true">
+  <div class="grid"></div>
+  <div class="brushed"></div>
+  <div class="wash"></div>
+</div>
+
+<!-- =========================== NAV =========================== -->
+<header class="navbar">
+  <div class="navbar-inner">
+    <a class="brand" href="index.html#top" aria-label="Eric Rangel, home">
+      <span class="brand-mark" aria-hidden="true">ER</span>
+      <span class="brand-text"><span class="brand-name">ERIC&nbsp;RANGEL</span><span class="brand-sub" aria-hidden="true">AI Implementation</span></span>
+    </a>
+    <div class="nav-right">
+      <button id="themeToggle" class="theme-toggle" type="button" data-state="light" aria-pressed="true" aria-label="Switch to dark theme">
+        <span class="tt-track" aria-hidden="true">
+          <span class="tt-knob">
+            <svg class="tt-icon tt-sun" viewBox="0 0 24 24" aria-hidden="true">
+              <circle cx="12" cy="12" r="5" fill="currentColor"/>
+              <g stroke="currentColor" stroke-width="2.5" stroke-linecap="square">
+                <line x1="12" y1="1" x2="12" y2="4"/>
+                <line x1="12" y1="20" x2="12" y2="23"/>
+                <line x1="1" y1="12" x2="4" y2="12"/>
+                <line x1="20" y1="12" x2="23" y2="12"/>
+                <line x1="4.2" y1="4.2" x2="6.3" y2="6.3"/>
+                <line x1="17.7" y1="17.7" x2="19.8" y2="19.8"/>
+                <line x1="4.2" y1="19.8" x2="6.3" y2="17.7"/>
+                <line x1="17.7" y1="6.3" x2="19.8" y2="4.2"/>
+              </g>
+            </svg>
+            <svg class="tt-icon tt-moon" viewBox="0 0 24 24" aria-hidden="true">
+              <path d="M20 14.5A8.5 8.5 0 1 1 9.5 4a7 7 0 1 0 10.5 10.5z" fill="currentColor"/>
+            </svg>
+          </span>
+        </span>
+        <span class="tt-label">LIGHT</span>
+      </button>
+      <button class="nav-toggle" id="navToggle" aria-expanded="false" aria-controls="navList" aria-label="Toggle navigation menu">
+        <span></span>
+      </button>
+      <nav aria-label="Primary">
+        <ul class="nav-list" id="navList">
+          <li><a href="index.html#top" data-nav="top">Home</a></li>
+          <li><a href="index.html#about" data-nav="about">About</a></li>
+          <li><a href="index.html#projects" data-nav="projects">Work</a></li>
+          <li><a href="index.html#experience" data-nav="experience">Experience</a></li>
+          <li><a href="index.html#skills" data-nav="skills">Skills</a></li>
+          <li><a href="blog.html" data-nav="blog">Blog</a></li>
+          <li><a href="resume.html" data-nav="resume">Résumé</a></li>
+          <li><a href="index.html#contact" data-nav="contact">Contact</a></li>
+        </ul>
+      </nav>
+      <span class="fav-star" aria-hidden="true">★</span>
+    </div>
+  </div>
+  <div class="ticker" aria-hidden="true">
+    <div class="ticker-track">
+      <span>OPEN TO OPPORTUNITIES</span><span>AI IMPLEMENTATION &amp; ENGINEERING</span><span>CLAUDE SKILLS &amp; AGENTS</span><span>MCP CONNECTORS</span><span>HUMAN-IN-THE-LOOP WORKFLOWS</span><span>PYTHON // JAVASCRIPT // C#</span><span>B.S. COMPUTER SCIENCE // GRAD MAY 2027</span><span>DEEPLEARNING.AI: LLMOPS, RAG, LANGCHAIN</span>
+      <span>OPEN TO OPPORTUNITIES</span><span>AI IMPLEMENTATION &amp; ENGINEERING</span><span>CLAUDE SKILLS &amp; AGENTS</span><span>MCP CONNECTORS</span><span>HUMAN-IN-THE-LOOP WORKFLOWS</span><span>PYTHON // JAVASCRIPT // C#</span><span>B.S. COMPUTER SCIENCE // GRAD MAY 2027</span><span>DEEPLEARNING.AI: LLMOPS, RAG, LANGCHAIN</span>
+    </div>
+  </div>
+</header>
+
+<div id="siteRoot">
+<main id="main">
+
+  <section class="page-hero">
+    <div class="wrap">
+      <div class="section-tag"><span class="path-root">~/</span>blog</div>
+      <h1>Blog</h1>
+      <p class="lead">Write-ups and dated notes on what I'm building and learning: mostly LLM agents, RAG systems, games, and whatever workflow I've most recently tried to automate.</p>
+    </div>
+  </section>
+
+  <section>
+    <div class="wrap">
+      <div class="devlog-list">
+
+        <article class="frame devlog-entry reveal-item">
+          <div class="panel-bar v-rose"><span>ENTRY_001.LOG</span><span class="led" aria-hidden="true"></span></div>
+          <div class="frame-body">
+            <span class="dl-date">2026.12.11 // 17:05</span>
+            <h2>Two card-game projects, and learning to prove my work</h2>
+            <p>This fall I finished two projects that ended up having more in common than I planned. One is <a href="project-card-arpg.html">The World That Once Stood</a>, an action game where every attack is a card. The other is a <a href="project-yugioh-rag.html">Yu-Gi-Oh rules assistant</a> that answers rules questions and shows where each answer came from. One is a game and one is an AI tool, but both are built around card games, and both taught me the same thing: something that seems to work and something I can show works are two different things, and getting to the second one takes real effort.</p>
+
+            <h3>The game</h3>
+            <p>The World That Once Stood started as my final project for a class. I liked working on it too much to stop when the semester's deadline came, and I also wanted at least one finished, released game to show, so I kept going. The biggest influence was Kingdom Hearts: Chain of Memories, with some Slay the Spire and Hades mixed in. You fight with a hand of three cards, and when your card hits an enemy's card in mid-air, the higher number breaks the lower one. You can stack three cards into a combo, reload with a timing minigame, and the boss fights you with a deck you can see on screen. I built it solo in Unity 6, and it's the biggest game I've made so far.</p>
+            <p>The hardest part was the rules. In a real-time card game, a card can get upgraded or thrown away while its attack is still flying across the screen, and Unity doesn't promise what order it handles collisions in. So I kept all the card rules in plain C# with no Unity code in them, which let me test them in milliseconds without loading a scene. By the end the project had about 2,400 automated tests, and every feature started as a short written spec before I wrote any code for it.</p>
+            <p>The art was a different story. I used AI to help with the code, and it was great at that, so I tried leaning on it for the main character too. That took nine rounds. Six of them were AI-built models and paint jobs, and all six got rejected. A licensed base model that I reshaped and repainted passed on the first try. It showed me a lot about where AI falls short. If I did it over, I'd handle the visuals and the creative side myself from the start and leave AI to the coding. I also learned to test the real build early, because some shapes looked fine in the editor and showed up bright magenta in the exported game.</p>
+            <p>It's out now, and you can <a href="https://ericrangel776.itch.io/the-world-that-once-stood" target="_blank" rel="noopener noreferrer">download it on itch.io</a>.</p>
+
+            <h3>The rules assistant</h3>
+            <p>I play Yu-Gi-Oh casually, with friends and online, and the rules come up a lot. There's a long official rulebook, more than 14,000 cards, and thousands of rulings people have documented over the years. A general chatbot will happily make up an answer, which is the worst thing a rules helper can do. So I built a retrieval-augmented generation (RAG) app that searches those sources first and only answers from what it finds, with a numbered citation for each claim. If it can't find anything relevant, it says so instead of guessing. I actually use it now when a ruling comes up.</p>
+            <p>The search mixes two methods. Keyword search (BM25) is good with exact card names and game terms like "Damage Step," and embeddings are good when a question is worded differently from the rulebook. The two result lists get combined, and anything too far from the question gets dropped before the model ever sees it.</p>
+            <p>Most of my time went into evaluation, and it's the part of both projects I'm proudest of. I hand-labeled sets of questions so I could measure every change instead of going by feel. To keep myself honest, I also sealed sets of questions and ran them only once, after tuning was done. One of those runs showed I had overfit: my changes looked great on the questions I'd tuned on and did a lot worse on new questions written the way a beginner would ask them. I was glad to catch it, because that's exactly what the sealed set was there for. It pointed me at the real cause, and on the next round the blind set scored the same as the questions I'd tuned on.</p>
+            <p>I also turned down some ideas that did work. A reranking model improved the ordering of results, but it took over four seconds per question on a CPU against a one-second budget, so it didn't make the cut. The public demo runs on Streamlit with usage limits and a guard that keeps it on topic, and it passed all 24 of the attack and control prompts I wrote for it. You can <a href="https://yugioh-rules-assistant.streamlit.app/" target="_blank" rel="noopener noreferrer">try it here</a>.</p>
+
+            <h3>What carried over</h3>
+            <p>Both projects came down to the same habit: decide how I'll check something before I build it. For the game, that meant specs and tests. For the assistant, it meant labeled questions and a pass/fail line I set before seeing any results. That's the part of AI work I care about most, because an agent or a pipeline is only useful if the people using it can trust what it gives them.</p>
+            <p>For now, both projects are done. I mainly wanted them to show what I can do, but I'd like to come back to them later and scale them up. If you want the details, the full write-ups for <a href="project-card-arpg.html">the game</a> and <a href="project-yugioh-rag.html">the rules assistant</a> go deeper into how each one is built.</p>
+            <div class="tag-row">
+              <span class="tag">Game Dev</span>
+              <span class="tag">Unity</span>
+              <span class="tag">RAG</span>
+              <span class="tag">Evaluation</span>
+            </div>
+          </div>
+        </article>
+
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="foot-bar">
+      <div class="foot-mark" id="lastUpdated" hidden>last updated <time></time></div>
+      <p>&copy; <span id="year"></span> Eric Rangel. Built with HTML, CSS &amp; vanilla JavaScript.</p>
+      <div class="foot-links">
+        <a href="index.html#top">Home</a><span class="sep">/</span>
+        <a href="resume.html">Résumé</a><span class="sep">/</span>
+        <button class="perf-toggle" id="perfToggle" type="button" aria-pressed="false">Visual effects: <b>Full</b></button>
+      </div>
+    </div>
+  </div>
+</footer>
+</div><!-- /#siteRoot -->
+
+<script src="assets/js/site.js"></script>
+
+</body>
+</html>
