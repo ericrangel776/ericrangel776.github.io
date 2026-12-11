@@ -25,6 +25,18 @@
     <priority>0.7</priority>
   </url>
   <url>
+    <loc>https://ericrangel776.github.io/project-yugioh-rag.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
+    <loc>https://ericrangel776.github.io/project-card-arpg.html</loc>
+    <lastmod>2026-12-11</lastmod>
+    <changefreq>yearly</changefreq>
+    <priority>0.7</priority>
+  </url>
+  <url>
     <loc>https://ericrangel776.github.io/project-snake-agent.html</loc>
     <lastmod>2026-09-14</lastmod>
     <changefreq>yearly</changefreq>

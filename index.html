@@ -198,6 +198,24 @@
                 <span class="peek-sub">Offline-first PWA &middot; ~150 tests</span>
               </span>
             </a>
+            <a class="task t-mint" href="project-yugioh-rag.html">
+              <span class="task-ico" aria-hidden="true">YG</span>
+              <span class="task-name">Rules Assistant</span>
+              <span class="task-peek" aria-hidden="true">
+                <span class="peek-title">Yu-Gi-Oh Rules Assistant</span>
+                <img src="assets/images/projects/yugioh-rag.webp" alt="" width="640" height="500" loading="lazy" decoding="async">
+                <span class="peek-sub">Hybrid RAG &middot; cited answers</span>
+              </span>
+            </a>
+            <a class="task t-amber" href="project-card-arpg.html">
+              <span class="task-ico" aria-hidden="true">WS</span>
+              <span class="task-name">Card ARPG</span>
+              <span class="task-peek" aria-hidden="true">
+                <span class="peek-title">The World That Once Stood</span>
+                <img src="assets/images/projects/card-arpg.webp" alt="" width="1280" height="720" loading="lazy" decoding="async">
+                <span class="peek-sub">Unity 6 &middot; ~2,400 tests</span>
+              </span>
+            </a>
             <a class="task t-cyan" href="project-snake-agent.html">
               <span class="task-ico" aria-hidden="true">RL</span>
               <span class="task-name">Snake Agent</span>
@@ -309,9 +327,50 @@
           </div>
         </article>
 
+        <!-- Project: Yu-Gi-Oh Rules Assistant -->
+        <article class="frame project-card reveal-item">
+          <div class="panel-bar v-mint"><span>PROJECT_02.RAG // Retrieval-Augmented Generation</span><span class="led" aria-hidden="true"></span></div>
+          <div class="frame-body">
+            <h3>Yu-Gi-Oh Rules Assistant</h3>
+            <p>Answers Yu-Gi-Oh rules questions from the official rulebook, the text of 14,000+ cards and 10,000+ ruling chunks, citing every source it uses and refusing when nothing relevant is found. Hybrid retrieval (local embeddings plus BM25, fused with RRF) feeds a grounded LLM prompt. Every change is gated on hand-labeled eval sets and blind held-out questions, and the public demo passes a 24-case red-team set.</p>
+            <div class="badge-row">
+              <span class="badge">Python</span>
+              <span class="badge">RAG</span>
+              <span class="badge">Chroma</span>
+              <span class="badge">BM25 + Embeddings</span>
+              <span class="badge">Streamlit</span>
+            </div>
+            <div class="project-links">
+              <a href="https://yugioh-rules-assistant.streamlit.app/" target="_blank" rel="noopener noreferrer">Try It Live →</a>
+              <a href="https://github.com/ericrangel776/yugioh-rag" target="_blank" rel="noopener noreferrer">View Code →</a>
+              <a href="project-yugioh-rag.html">Full Write-Up →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Project: The World That Once Stood -->
+        <article class="frame project-card reveal-item">
+          <div class="panel-bar v-amber"><span>PROJECT_03.GAME // Unity / C#</span><span class="led" aria-hidden="true"></span></div>
+          <div class="frame-body">
+            <h3>The World That Once Stood</h3>
+            <p>A real-time action roguelike where every attack is a card: cards clash mid-air and the higher value wins, three stocked cards fire a Sleight combo, and a boss fights from a visible 15-card deck. Built solo in Unity 6 with the rules in a pure C# assembly, about 2,400 automated tests, and a spec, branch and PR for every feature. Released on itch.io.</p>
+            <div class="badge-row">
+              <span class="badge">C#</span>
+              <span class="badge">Unity 6</span>
+              <span class="badge">URP</span>
+              <span class="badge">NUnit</span>
+            </div>
+            <div class="project-links">
+              <a href="https://ericrangel776.itch.io/the-world-that-once-stood" target="_blank" rel="noopener noreferrer">Play on itch.io →</a>
+              <a href="https://github.com/ericrangel776/unity-final" target="_blank" rel="noopener noreferrer">View Code →</a>
+              <a href="project-card-arpg.html">Full Write-Up →</a>
+            </div>
+          </div>
+        </article>
+
         <!-- Project: RL Snake Agent -->
         <article class="frame project-card reveal-item">
-          <div class="panel-bar"><span>PROJECT_02.AI // Reinforcement Learning</span><span class="led" aria-hidden="true"></span></div>
+          <div class="panel-bar"><span>PROJECT_04.AI // Reinforcement Learning</span><span class="led" aria-hidden="true"></span></div>
           <div class="frame-body">
             <h3>Reinforcement Learning Snake Agent</h3>
             <p>Trained agents to master Snake from a pure reward signal alone, no labeled data required. Implemented a custom DQN (experience replay + target network) alongside PPO via Stable-Baselines3, then compared three reward-shaping strategies across a custom Gymnasium environment. PPO agents surpassed the 15-pellet success threshold, peaking around 46 pellets per episode.</p>
@@ -332,7 +391,7 @@
 
         <!-- Project: ExpenseTracker -->
         <article class="frame project-card reveal-item">
-          <div class="panel-bar v-amber"><span>PROJECT_03.WEB // Full-Stack App</span><span class="led" aria-hidden="true"></span></div>
+          <div class="panel-bar v-amber"><span>PROJECT_05.WEB // Full-Stack App</span><span class="led" aria-hidden="true"></span></div>
           <div class="frame-body">
             <h3>ExpenseTracker</h3>
             <p>A personal finance tracker built on ASP.NET Core 8 MVC with a code-first EF Core / SQL Server backend. Features a live dashboard with doughnut and spline charts, category management with custom icons and colors, and full CRUD for transactions with server-side validation and CSRF protection.</p>
@@ -352,7 +411,7 @@
 
         <!-- Project: ABC Driving School Manager -->
         <article class="frame project-card reveal-item">
-          <div class="panel-bar v-mint"><span>PROJECT_04.DB // Desktop / Database</span><span class="led" aria-hidden="true"></span></div>
+          <div class="panel-bar v-mint"><span>PROJECT_06.DB // Desktop / Database</span><span class="led" aria-hidden="true"></span></div>
           <div class="frame-body">
             <h3>ABC Driving School Manager</h3>
             <p>A WinForms desktop application for managing driving-school clients, staff, and class rosters. Connects to a SQL Server backend via ADO.NET, with data-bound grids that dynamically reload a person's class schedule as their client or staff ID is entered.</p>
@@ -371,7 +430,7 @@
 
         <!-- Project: Weather Forecast App -->
         <article class="frame project-card reveal-item">
-          <div class="panel-bar v-rose"><span>PROJECT_05.JS // Front-End / API</span><span class="led" aria-hidden="true"></span></div>
+          <div class="panel-bar v-rose"><span>PROJECT_07.JS // Front-End / API</span><span class="led" aria-hidden="true"></span></div>
           <div class="frame-body">
             <h3>Real-Time Weather Forecast App</h3>
             <p>A responsive weather lookup app built on vanilla JavaScript and Bootstrap 5, fetching live forecast data from a public weather API and rendering current conditions and outlook with clean, mobile-friendly UI.</p>
