@@ -1985,6 +1985,7 @@ footer{
   color: var(--text-mint); margin-bottom: 10px; display:block;
 }
 .devlog-entry h2{ font-size: 1.1rem; margin-bottom: 10px; }
+.devlog-entry h3{ font-size: 1rem; margin: 24px 0 8px; }
 .devlog-entry p{ color: var(--paper-dim); font-size:.95rem; }
 .devlog-entry .tag-row{ margin-top: 14px; }
 
